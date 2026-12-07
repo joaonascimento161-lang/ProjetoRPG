@@ -2,6 +2,8 @@ package save;
 
 import java.io.*;
 import java.util.*;
+import java.nio.file.*;
+import java.nio.charset.StandardCharsets;
 
 import personagens.*;
 import itens.*;
@@ -13,46 +15,74 @@ public class SaveManager {
 
     public static void salvar(Personagem jogador, boolean deusDesbloqueado) {
         try (FileWriter writer = new FileWriter(ARQUIVO_SAVE)) {
-
-            writer.write("Classe = "    + jogador.getClass().getSimpleName() + "\n");
-            writer.write("Nivel = "     + jogador.getNivel() + "\n");
-            writer.write("Xp = "        + jogador.getXp() + "\n");
-            writer.write("Vida = "      + jogador.getVida() + "\n");
-            writer.write("Mana = "      + jogador.getMana() + "\n");
-            writer.write("Ouro = "      + jogador.getOuro() + "\n");
-
-            writer.write("Arma = ");
-            writer.write(jogador.getArmaEquipada() != null
-                    ? jogador.getArmaEquipada().getNome() : "Nenhuma");
-            writer.write("\n");
-
-            writer.write("Armadura = ");
-            writer.write(jogador.getArmaduraEquipada() != null
-                    ? jogador.getArmaduraEquipada().getNome() : "Nenhuma");
-            writer.write("\n");
-
-            writer.write("Inventario;");
-            if (jogador.getInventario().tamanho() == 0) {
-                writer.write("Vazio");
-            } else {
-                for (int i = 0; i < jogador.getInventario().tamanho(); i++) {
-                    writer.write(jogador.getInventario().getItem(i).getNome() + ";");
-                }
-            }
-            writer.write("\n");
-
-            writer.write("DeusDesbloqueado = " + deusDesbloqueado + "\n");
-
+            escrever(writer, jogador, deusDesbloqueado);
             System.out.println("✅ Jogo salvo com sucesso!");
-
         } catch (IOException e) {
             System.out.println("❌ Erro ao salvar o jogo!");
             e.printStackTrace();
         }
     }
 
+    public static void salvarEm(Path arquivo, Personagem jogador, boolean deusDesbloqueado) throws IOException {
+        Path destino = arquivo.toAbsolutePath();
+        Files.createDirectories(destino.getParent());
+        Path temporario = Files.createTempFile(destino.getParent(), "projetorpg-", ".tmp");
+        try {
+            try (BufferedWriter writer = Files.newBufferedWriter(temporario, StandardCharsets.UTF_8)) {
+                escrever(writer, jogador, deusDesbloqueado);
+            }
+            try {
+                Files.move(temporario, destino, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(temporario, destino, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            Files.deleteIfExists(temporario);
+        }
+    }
+
+    private static void escrever(Writer writer, Personagem jogador, boolean deusDesbloqueado) throws IOException {
+
+        writer.write("Classe = "    + jogador.getClass().getSimpleName() + "\n");
+        writer.write("Nivel = "     + jogador.getNivel() + "\n");
+        writer.write("Xp = "        + jogador.getXp() + "\n");
+        writer.write("Vida = "      + jogador.getVida() + "\n");
+        writer.write("Mana = "      + jogador.getMana() + "\n");
+        writer.write("Ouro = "      + jogador.getOuro() + "\n");
+
+        writer.write("Arma = ");
+        writer.write(jogador.getArmaEquipada() != null
+                ? jogador.getArmaEquipada().getNome() : "Nenhuma");
+        writer.write("\n");
+
+        writer.write("Armadura = ");
+        writer.write(jogador.getArmaduraEquipada() != null
+                ? jogador.getArmaduraEquipada().getNome() : "Nenhuma");
+        writer.write("\n");
+
+        writer.write("Inventario;");
+        if (jogador.getInventario().tamanho() == 0) {
+            writer.write("Vazio");
+        } else {
+            for (int i = 0; i < jogador.getInventario().tamanho(); i++) {
+                writer.write(jogador.getInventario().getItem(i).getNome() + ";");
+            }
+        }
+        writer.write("\n");
+
+        writer.write("DeusDesbloqueado = " + deusDesbloqueado + "\n");
+    }
+
     public static Personagem carregar() {
-        try (BufferedReader reader = new BufferedReader(new FileReader(ARQUIVO_SAVE))) {
+        return carregarArquivo(Path.of(ARQUIVO_SAVE), java.nio.charset.Charset.defaultCharset());
+    }
+
+    public static Personagem carregarDe(Path arquivo) {
+        return carregarArquivo(arquivo, StandardCharsets.UTF_8);
+    }
+
+    private static Personagem carregarArquivo(Path arquivo, java.nio.charset.Charset charset) {
+        try (BufferedReader reader = Files.newBufferedReader(arquivo, charset)) {
 
             String classe = "";
             int nivel = 1, xp = 0, ouro = 0, vida = 0, mana = 0;

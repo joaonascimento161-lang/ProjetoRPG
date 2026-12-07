@@ -6,6 +6,10 @@ RPG de fantasia feito em **Java e Swing**, com combate por turnos, classes com h
 
 ![Tela de combate na Floresta, com barras de vida e mana, histórico e botões de ação](docs/combate.png)
 
+## Prévia instalável para Windows
+
+A edição **Rotas do Reino** tem interface em uma janela só, mapa interativo e instalador com Java incluso. Consulte [como instalar e gerar o executável](docs/windows.md). O guia abaixo ainda abre a versão original.
+
 ## Como jogar no IntelliJ IDEA
 
 1. Clone o repositório ou baixe o ZIP em **Code → Download ZIP** e extraia o conteúdo.
