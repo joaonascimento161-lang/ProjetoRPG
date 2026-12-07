@@ -1,277 +1,39 @@
-# 🛡️ Projeto RPG em Java
+# Projeto RPG em Java
 
-Um RPG desenvolvido em Java utilizando Programação Orientada a Objetos (POO) e Java Swing, contendo sistema de combate, habilidades, inventário, equipamentos, loja, progressão de níveis e salvamento de progresso.
+RPG de fantasia feito em **Java e Swing**, com combate por turnos, classes com habilidades próprias e progressão de personagem. Você pode jogar pela interface gráfica ou pelo terminal.
 
----
+![Tela de combate na Floresta, com barras de vida e mana, histórico e botões de ação](docs/combate.png)
 
-# 📖 Sobre o Projeto
+## Como jogar no IntelliJ IDEA
 
-Este projeto foi desenvolvido com o objetivo de praticar conceitos fundamentais e intermediários de Programação Orientada a Objetos em Java.
+1. Clone o repositório ou baixe o ZIP em **Code → Download ZIP** e extraia o conteúdo.
 
-O jogador escolhe uma classe, enfrenta inimigos, evolui seu personagem, coleta itens, compra equipamentos e pode salvar/carregar seu progresso.
+   ```bash
+   git clone https://github.com/joaonascimento161-lang/ProjetoRPG.git
+   ```
 
----
+2. No IntelliJ IDEA, vá em **File → Open** e abra a pasta `ProjetoRPG`, que contém `.idea` e `src`.
+3. Em **File → Project Structure → Project**, selecione um **JDK 25**. Se ele não estiver instalado, use **Download JDK**.
+4. Abra `src/Main.java` e clique no ▶ ao lado de `main`. No painel **Run**, digite **2** e pressione **Enter** para abrir a interface. Digite **1** se preferir jogar pelo terminal.
+5. Na interface, escolha **Novo jogo → Guerreiro → Floresta** para testar o primeiro combate.
 
-# ⚔️ Funcionalidades
+O projeto usa a biblioteca padrão do Java. Não é preciso instalar Maven, Gradle ou configurar um banco de dados.
 
-## Classes Jogáveis
+## O que o jogo implementa
 
-O jogo possui as seguintes classes:
+- **Classes e combate:** escolha uma classe, ataque, use habilidades especiais e gerencie vida, mana e itens durante o turno.
+- **Progressão:** ganhe experiência e ouro nas batalhas, suba de nível e libere novas áreas.
+- **Inventário e loja:** use poções e compre ou equipe armas e armaduras.
+- **Salvamento local:** use **Salvar e sair** na interface e **Continuar** no menu. O progresso fica em `save.txt`, no diretório de execução.
 
-* Guerreiro
-* Mago
-* Arqueiro
-* Paladino
-* Assassino
-* Berserker
-* Curandeiro
-* Deus (classe secreta)
+## Como o código está organizado
 
-Cada classe possui atributos próprios e uma habilidade especial.
+| Pasta | Responsabilidade |
+| --- | --- |
+| `src/interfaces` | Telas Swing: menu, combate, status, inventário e loja |
+| `src/Areas`, `src/inimigos` e `src/personagens` | Áreas, inimigos e classes jogáveis |
+| `src/itens` e `src/sistema` | Itens, equipamentos e regras de jogo |
+| `src/save` | Leitura e gravação do progresso em arquivo |
+| `resources` | Recursos visuais do jogo |
 
----
-
-## Sistema de Combate
-
-Durante o combate o jogador pode:
-
-* Atacar
-* Utilizar habilidade especial
-* Utilizar itens do inventário
-
-O sistema conta com:
-
-* Barra de Vida (HP)
-* Barra de Mana (MP)
-* Histórico das ações do combate
-* Sistema de vitória e derrota
-
----
-
-## Sistema de Experiência (XP)
-
-Ao derrotar inimigos o jogador recebe:
-
-* XP
-* Ouro
-
-Ao subir de nível:
-
-* A Vida Máxima aumenta
-* O Dano aumenta
-
----
-
-## Sistema de Inventário
-
-O inventário permite:
-
-* Armazenar itens
-* Utilizar consumíveis
-* Equipar equipamentos
-* Remover itens utilizados
-
-Itens disponíveis:
-
-### Consumíveis
-
-* Poção de Vida
-* Poção de Mana
-
-### Equipamentos
-
-* Armas
-* Armaduras
-
----
-
-## Sistema de Equipamentos
-
-### Armas
-
-Aumentam o dano do personagem.
-
-Exemplo:
-
-* Espada de Ferro (+5 dano)
-
-### Armaduras
-
-Aumentam a vida máxima.
-
-Exemplo:
-
-* Armadura de Couro (+20 vida máxima)
-
----
-
-## Sistema de Loja
-
-A loja permite comprar:
-
-### Consumíveis
-
-* Poção de Vida (30 ouro)
-* Poção de Mana (25 ouro)
-
-### Equipamentos
-
-* Espada de Ferro (100 ouro)
-* Armadura de Couro (150 ouro)
-
-As compras são realizadas utilizando ouro obtido em combate.
-
----
-
-## Sistema de Drops
-
-Ao derrotar inimigos existe a possibilidade de obter:
-
-* Poções
-* Equipamentos
-* Outros itens futuramente
-
----
-
-## Sistema de Save e Load
-
-O progresso do jogador é armazenado em arquivo de texto.
-
-Informações salvas:
-
-* Classe
-* Nível
-* XP
-* Vida Atual
-* Mana Atual
-* Ouro
-* Inventário
-* Arma Equipada
-* Armadura Equipada
-* Estado de desbloqueio da classe Deus
-
-Ao carregar o jogo, todas essas informações são restauradas automaticamente.
-
----
-
-# 📂 Estrutura do Projeto
-
-```text
-src
-│
-├── areas
-│
-├── inimigos
-│
-├── interfaces
-│   ├── TelaPrincipal
-│   ├── TelaCombate
-│   ├── TelaInventario
-│   └── TelaLoja
-│
-├── itens
-│   ├── Item
-│   ├── PocaoVida
-│   ├── PocaoMana
-│   ├── Equipamento
-│   ├── Arma
-│   ├── Armadura
-│   ├── ItemFactory
-│   └── EquipamentoFactory
-│
-├── main
-│
-├── personagens
-│   ├── Personagem
-│   ├── Guerreiro
-│   ├── Mago
-│   ├── Arqueiro
-│   ├── Paladino
-│   ├── Assassino
-│   ├── Berserker
-│   ├── Curandeiro
-│   └── Deus
-│
-├── save
-│   └── SaveManager
-│
-└── sistema
-    └── XPSystem
-```
-
----
-
-# 🖥️ Interface Gráfica
-
-O projeto utiliza Java Swing para criação das telas.
-
-Telas implementadas:
-
-* Tela Principal
-* Tela de Combate
-* Tela de Inventário
-* Tela da Loja
-
----
-
-# 🛠️ Tecnologias Utilizadas
-
-* Java
-* Java Swing
-* Programação Orientada a Objetos (POO)
-* Manipulação de Arquivos (Save/Load)
-* ArrayList
-* Organização em Pacotes
-
----
-
-# 📚 Conceitos Aplicados
-
-* Encapsulamento
-* Herança
-* Polimorfismo
-* Classes Abstratas
-* Sobrescrita de Métodos
-* Manipulação de Arquivos
-* Interfaces Gráficas
-* Estruturas de Dados
-
----
-
-# 🚀 Como Executar
-
-1. Clone o repositório:
-
-```bash
-git clone https://github.com/seu-usuario/projeto-rpg.git
-```
-
-2. Abra o projeto em sua IDE Java.
-
-3. Execute a classe:
-
-```text
-Main.java
-```
-
----
-
-# 🔮 Melhorias Futuras
-
-* Novos inimigos
-* Novas áreas
-* Sistema de missões
-* Boss Final
-* Equipamentos raros
-* Loja avançada
-* Sistema de conquistas
-* Melhorias visuais
-* Efeitos sonoros
-
----
-
-# 👨‍💻 Autor
-
-João Victor Fortes do Nascimento
-
-Projeto desenvolvido para praticar Programação Orientada a Objetos em Java através da criação de um RPG completo com interface gráfica.
+Projeto pessoal de **João Victor Fortes do Nascimento**, criado para praticar programação orientada a objetos em Java, interfaces gráficas e persistência em arquivo.
