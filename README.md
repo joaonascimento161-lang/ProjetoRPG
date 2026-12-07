@@ -2,6 +2,8 @@
 
 RPG de fantasia feito em **Java e Swing**, com combate por turnos, classes com habilidades próprias e progressão de personagem. Você pode jogar pela interface gráfica ou pelo terminal.
 
+> **Status: projeto incompleto.** A versão atual é jogável, mas ainda não é a versão final.
+
 ![Tela de combate na Floresta, com barras de vida e mana, histórico e botões de ação](docs/combate.png)
 
 ## Como jogar no IntelliJ IDEA
